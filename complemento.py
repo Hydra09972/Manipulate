@@ -25,10 +25,10 @@ def colorir(mensagem, c, printar=False):
 def rgb(mensagem, r,g,b): return F"\033[38;2;{r};{g};{b}m{mensagem}\033[0m"
 def clear(): return os.system("cls" if os.name == "nt" else "clear")
 def tempo(): return datetime.now().strftime("%D: [%Hh: %Mm: %Ss]")
-def log(tipo, mensagem): return F"({tempo()}): {mensagem} >>> [{tipo}]"
+def log(tipo, mensagem): return F"({tempo()}): [{tipo.upper()}] >>> {mensagem}"
 def erro(): return colorir("Falha ao realizar operaçao solicitada, para mais detalhes verifique os logs", "vermelho", printar=True)
 
-def escrever_log(men, tip):
+def escrever_log(tip,men):
     os.chdir(Path(__file__).parent)
     try:
         arq = Path("logs.txt")

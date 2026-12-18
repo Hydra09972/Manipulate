@@ -1,5 +1,6 @@
 import shutil
 import time
+import re
 from pathlib import Path
 from complemento import(
     colorir,
@@ -222,7 +223,7 @@ def ler(file):
     ):
         clear()
         erro()
-        escrever_log("erro", F"Nao foi possivel ler o arquivo{arquivo}")
+        escrever_log("erro", F"Nao foi possivel ler o arquivo {arquivo}")
         time.sleep(3)
 
 def pesquisar_ex(extensao):
@@ -309,7 +310,7 @@ def ver_palavras(palavra):
 
     for arquivo in Path.home().rglob("*.txt"):
         try:
-            if arquivo.is_file() and palavra in arquivo.read_text(encoding=   "utf-8" ):
+            if arquivo.is_file() and re.search(F"{palavra}", arquivo.read_text()):
                 arquivos.append(arquivo)
         except (UnicodeDecodeError, FileNotFoundError, PermissionError,IsADirectoryError):
             escrever_log("erro", F"erro ao tentar abrir o arquivo {arquivo}")

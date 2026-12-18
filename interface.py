@@ -57,7 +57,7 @@ def redirecionar(escolha):
                 else:
                     criar(n, tipo="dir")
             elif res == "0":
-                escrever_log("ok", "Usuario retornou ao painel")
+                escrever_log("abortado", "Usuario retornou ao painel")
                 print(colorir('OK', "verde"))
                 time.sleep(1)
                 return
